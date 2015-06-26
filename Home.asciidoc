@@ -1,6 +1,6 @@
-#Welcome to the CASSYS Wiki#
+*Welcome to the CASSYS Wiki*
 
-Here you will find important information about *CASSYS*: 
+Here you will find important information about CASSYS: 
 
 - List of changes in successive versions
 - Any important development related topics 
