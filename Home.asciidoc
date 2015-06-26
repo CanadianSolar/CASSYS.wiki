@@ -1,1 +1,11 @@
 Welcome to the CASSYS Wiki!
+
+Here you will find important information about CASSYS: 
+
+- List of changes in successive versions
+- Any important development related topics 
+- Important How-To's
+
+Please feel free to suggest any improvements or content you would like to see here. 
+
+CASSYS Development Team
