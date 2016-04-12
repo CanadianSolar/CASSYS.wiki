@@ -1,5 +1,16 @@
 <u>Software Release Change Log for CASSYS</u>
 
+### Version 0.9.3
+The new additions and bug fixes applied in this new version of CASSYS are listed below:
+##### New Additions:
+1. _Trackers:_ CASSYS now has the capability to simulate systems that use trackers to optimize the incidence angle and maximize incoming radiation. Backtracking strategies can also be implemented for a few tracker types. Tracker limitations can also be specified by the user in the interface. 
+1. _Shading Model:_ The shading model has been extended as appropriate to the different array types. The cell based shading model is implemented for trackers where multi-row parameters can be defined.
+1. _Radiation Mode:_ To enable radiation modelling without system definitions, a new mode can be selected from the Intro sheet that eliminates the need for the user to skip through pages and allows valid outputs to be requested from the program.
+1. _Inverters:_ Mono-phase inverters can now be simulated using CASSYS (previously limited to Bi/Tri-Phase)
+
+##### Bug Fixes:
+1. _Lat/Long Definition:_ Values for Lat and Long close to the equator caused incorrect conversion between decimal and deg,min,sec format
+
 ### Version 0.9.2 & 0.9.1
 The new additions and bug fixes applied in this new version of CASSYS are listed below:
 #### Simulation Engine:
