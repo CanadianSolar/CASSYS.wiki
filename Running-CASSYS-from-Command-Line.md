@@ -6,8 +6,7 @@ Note: The program uses the input and output file schema provided in the csyx fil
 ![](https://github.com/CanadianSolar/CASSYS/blob/master/Documents%20and%20Help/images/CASSYS_cmd_noArg.png)
 ## CSYX File
 When CASSYS is provided a single argument (i.e. the csyx file), the input and output file path specified in the csyx file is used to run the simulation. This format is used when running a simulation through the CASSYS interface. The interface writes to a .csyd file and calls the simulation engine with the single command line argument pointing to the .csyd file.
-![](https://github.com/CanadianSolar/CASSYS/blob/master/Documents%20and%20Help/images/CASSYS_cmd_threeArg.png)
+
 ## CSYX File, Input File Path, Output File Path
 This three argument format uses the site information, input file schema and output file schema provided in the csyx file. The input file path and output file path are overwritten with the file path provided in the arguments.
- 
-
+![](https://github.com/CanadianSolar/CASSYS/blob/master/Documents%20and%20Help/images/CASSYS_cmd_threeArg.png)
