@@ -1,4 +1,16 @@
 <u>Software Release Change Log for CASSYS</u>
+### Version 1.1.0
+
+#### Simulation Engine
+##### New additions:
+1.	ASTM E2848 Mode: ASTM E2848 mode is now available as a simulation mode. Users can now simulate system performance using coefficients determined as defined by the ASTM E2848 standard. The reference guide has been updated to document and explain the calculation of system power.
+2.	Simulation mode is now modularized: Simulation configuration and calculations are handled by individual classes (e.g. GridConnected.cs) to simplify how the simulation proceeds and the correct outputs are calculated. This improves and enforces a structure to further development of new simulation modes. 
+
+#### Interface
+##### New additions:
+1.	ASTM E2848 Mode: ASTM E2848 mode now available from Intro page. A new sheet has been added to accept user input and write them into the CASSYS project file (.csyx).
+##### Bug Fixes:
+1.	Hide temperature and wind speed as available outputs in Radiation mode (as they are not available).
 
 ### Version 1.0.0
 The new additions and bug fixes applied in Version 1.0.0 are as follows:
