@@ -1,76 +1,146 @@
 <u>Software Release Change Log for CASSYS</u>
-### Version 1.1.0
+### Version 1.4.0
+#### _Simulation Engine_
+##### New Additions:
+1. Spectral Effects class added to calculate spectral correction value, which is applied to the effective irradiance reaching the PV cell
 
-#### Simulation Engine
-##### New additions:
+#### _Interface_
+##### New Additions:
+1. Spectral sheet allows user to define a spectral correction curve, based on clearness index
+2. Loss Diagram and Output sheets to include spectral gains/losses
+##### Bug Fixes:
+1. Issue where monthly albedo values were not saved correctly to .csyx
+2. Issue with PDF report generation
+
+***
+
+### Version 1.3.1
+#### _Simulation Engine_
+##### Bug Fixes:
+1. Issues with loss diagram
+2. Issues with EPW and TMY3 readers
+3. Issue with DOMDocument reader
+
+***
+
+### Version 1.3.0
+#### _Simulation Engine_
+##### New Additions:
+1. Loss Diagram class added to read and output system losses
+2. GridConnectedSystems class restructured and changes made to GetInverterStatus function
+3. MetReader given EPW file reading capabilities
+4. PVArray class given additional calculations for previously uncalculated losses
+5. Slight modification to some irradiance and power calculations
+
+#### _Interface_
+##### New Additions:
+1. Loss Diagram sheet added to CASSYS interface for simulation outputs
+2. EPW weather compatibility added
+3. PDF summary export button added to the summary sheet
+##### Bug Fixes:
+1. Issue with uploading some OND files fixed
+
+***
+
+### Version 1.2.1
+#### _Simulation Engine_
+##### Bug Fixes: 
+1.	Error Log: Now refreshes before each simulation
+2.	Inverter Database: Fixed issue with user added .OND files not being visible in the selector on the Systems Sheet
+
+***
+
+### Version 1.2.0
+#### _Simulation Engine_
+##### New Additions:
+1.	AC wiring loss calculations are now completed in their own class as opposed to being carried out in the Inverter class.
+2.	Orientations and shading: User can now specify panel tilt for two seasons and CASSYS will adjust calculations and resulting outputs.
+3.	Climate file: When running simulation the engine will be able to detect and skip over a user specified number of unusable rows. If there is more than the specified number of unusable rows, the program will stop running. 
+4.	Implemented capability to run simulations iteratively, but is not active as of this release.
+
+#### _Interface_
+##### New Additions:
+1.	Transformer sheet now allows for user input of either CASSYS values or PVsyst equivalent values.
+2.	AC wiring loss can now be modelled at either Standard Test Conditions or at nominal inverter power rating. This may be specified by the user in the system sheet. Previously, simulations were completed assuming STC. 
+3.	Orientation and shading sheet now has an additional user selection option: Fixed Tilt with Seasonal Adjustment. This allows the user to specify panel tilt angles for summer and winter seasons. Summer and winter start dates are indicated by user input.
+4.	Climate file sheet now allows a user to specify a number of unreadable rows within the selected climate file. 
+5.	It is now possible to import .PAN and .OND files from all versions of PVsyst.
+
+***
+
+### Version 1.1.0
+#### _Simulation Engine_
+##### New Additions:
 1.	ASTM E2848 Mode: ASTM E2848 mode is now available as a simulation mode. Users can now simulate system performance using coefficients determined as defined by the ASTM E2848 standard. The reference guide has been updated to document and explain the calculation of system power.
 2.	Simulation mode is now modularized: Simulation configuration and calculations are handled by individual classes (e.g. GridConnected.cs) to simplify how the simulation proceeds and the correct outputs are calculated. This improves and enforces a structure to further development of new simulation modes. 
 
-#### Interface
-##### New additions:
+#### _Interface_
+##### New Additions:
 1.	ASTM E2848 Mode: ASTM E2848 mode now available from Intro page. A new sheet has been added to accept user input and write them into the CASSYS project file (.csyx).
 ##### Bug Fixes:
-1.	Hide temperature and wind speed as available outputs in Radiation mode (as they are not available).
+2.	Hide temperature and wind speed as available outputs in Radiation mode (as they are not available).
+
+***
 
 ### Version 1.0.0
-The new additions and bug fixes applied in Version 1.0.0 are as follows:
 #### _Simulation Engine_
-#### New Additions: 
+##### New Additions: 
 1. _Horizon_: Users can specify horizon profiles in one degree increments and CASSYS will calculate the horizon shading factors
 
-#### Bug Fixes:
+##### Bug Fixes:
 1. _Transformer power loss model_: now quadratic with respect to input power as per physical models guide (changed from v 0.9.3)
 2. _Calculated module temperature_: incorrect calculation when convective heat transfer constant and wind speed were provided; calculation now matches physical models guide.
 3. _TM3 files_ are now read and simulated correctly; previously the temperature columns were interpreted incorrectly.
 
 #### _Interface_
-#### New additions:
+##### New Additions:
 1.	Added the ability to specify a horizon at 1⁰ intervals in the azimuth, and simulate horizon shading effects
 2.	Reading of OND and PAN files: now reads PAN and OND files compatible with PVsyst < v6.4. 
 3.	Added code to csyx: to improve backward compatibility
 4.	Added a new method of transformer definition, that enables users to define the transformer with physically meaningful inputs (specifically related to the transformer test documentation)
-#### Bug Fixes:
+##### Bug Fixes:
 1.	CSV formatting issue: changing “Rows to skip” now dictates the determination of the timestamp at which data begins (“data begins at” cell)
 2.	Climate file preview reset: Preview now resets if an invalid column number is selected
 3.	Summary sheet shown: the summary sheet is not shown unless a summary is created
 4.	Several usability improvements
 
 ### Version 0.9.3
-The new additions and bug fixes applied in this new version of CASSYS are listed below:
+#### _Simulation Engine_
 ##### New Additions:
-1. _Trackers:_ CASSYS now has the capability to simulate systems that use trackers to optimize the incidence angle and maximize incoming radiation. Backtracking strategies can also be implemented for a few tracker types. Tracker limitations can also be specified by the user in the interface. 
-1. _Shading Model:_ The shading model has been extended as appropriate to the different array types. The cell based shading model is implemented for trackers where multi-row parameters can be defined.
-1. _Radiation Mode:_ To enable radiation modelling without system definitions, a new mode can be selected from the Intro sheet that eliminates the need for the user to skip through pages and allows valid outputs to be requested from the program.
-1. _Inverters:_ Mono-phase inverters can now be simulated using CASSYS (previously limited to Bi/Tri-Phase)
-1. _Output File Scheme:_ The CSYX file only contains outputs requested by the user and not the entire list as in previous versions. This allows for easier automation and better readability of the CSYX file.
+1.	_Trackers:_ CASSYS now has the capability to simulate systems that use trackers to optimize the incidence angle and maximize incoming radiation. Backtracking strategies can also be implemented for a few tracker types. Tracker limitations can also be specified by the user in the interface. 
+2.	_Shading Model:_ The shading model has been extended as appropriate to the different array types. The cell based shading model is implemented for trackers where multi-row parameters can be defined.
+3.	_Radiation Mode:_ To enable radiation modelling without system definitions, a new mode can be selected from the Intro sheet that eliminates the need for the user to skip through pages and allows valid outputs to be requested from the program.
+4.	_Inverters:_ Mono-phase inverters can now be simulated using CASSYS (previously limited to Bi/Tri-Phase)
+5.	_Output File Scheme:_ The CSYX file only contains outputs requested by the user and not the entire list as in previous versions. This allows for easier automation and better readability of the CSYX file.
 
 ##### Bug Fixes:
-1. _Lat/Long Definition:_ Values for Lat and Long close to the equator caused incorrect conversion between decimal and deg,min,sec format
+1.	_Lat/Long Definition:_ Values for Lat and Long close to the equator caused incorrect conversion between decimal and deg,min,sec format
+
+***
 
 ### Version 0.9.2 & 0.9.1
-The new additions and bug fixes applied in this new version of CASSYS are listed below:
-#### Simulation Engine:
+#### _Simulation Engine_
 ##### New Additions:
-1. _PVArray Model:_ Users can now specify an IAM Profile in 5° increments (Version 0.9.1)
-1. _Simulation:_ Users can now perform irradiance calculations (Transposition, De-transposition) without defining a system
-1. _Radiation Processing:_ Users can now specify the tilt of the irradiance measurement device (if different than the tilt of the array)
+1.	_PVArray Model:_ Users can now specify an IAM Profile in 5° increments (Version 0.9.1)
+2.	_Simulation:_ Users can now perform irradiance calculations (Transposition, De-transposition) without defining a system
+3.	_Radiation Processing:_ Users can now specify the tilt of the irradiance measurement device (if different than the tilt of the array)
 
 ##### Bug Fixes:
-1. _Radiation Processing:_ Negative irradiance values read from the climate file would not refresh till the next positive value was encountered
-1. _Shading for Fixed Tilt Array:_ Incorrect Diffuse and Albedo shading factors have now been fixed 
-1. _PVArray Model:_ Change in modelling the thermal coefficient of the diode ideality factor
+1.	_Radiation Processing:_ Negative irradiance values read from the climate file would not refresh till the next positive value was encountered
+2.	_Shading for Fixed Tilt Array:_ Incorrect Diffuse and Albedo shading factors have now been fixed 
+3.	_PVArray Model:_ Change in modelling the thermal coefficient of the diode ideality factor
 _Note: This value was previously fixed at -0.001 /°C_
 
-#### CASSYS Interface:
+#### _Interface_
 ##### New Additions:
-1. _Climate File Sheet:_ Accepts Meter tilt and Azimuth in the event they do not match the array tilt
-1. _Losses:_ Allows specification of IAM Profile in accordance with Simulation Engine changes above
-1. Several Usability Improvements
+1.	_Climate File Sheet:_ Accepts Meter tilt and Azimuth in the event they do not match the array tilt
+2.	_Losses:_ Allows specification of IAM Profile in accordance with Simulation Engine changes above
+3.	Several usability improvements
 
 ##### Bug Fixes:
-_Module/Inverter Selection:_ Selected Inverter and Modules would not load properly if imported from PAN or OND files.
+1.	_Module/Inverter Selection:_ Selected Inverter and Modules would not load properly if imported from PAN or OND files.
 
 ***
 
 ### Version 0.9
-First Version of CASSYS
+First version of CASSYS
