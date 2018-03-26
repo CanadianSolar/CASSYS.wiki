@@ -6,7 +6,7 @@
 
 #### _Interface_
 ##### New Additions:
-1. Spectral sheet allows user to define a spectral correction curve, based on clearness index
+1. Spectral sheet to allow user to define a spectral correction curve, based on clearness index
 2. Loss Diagram and Output sheets to include spectral gains/losses
 ##### Bug Fixes:
 1. Issue where monthly albedo values were not saved correctly to .csyx
