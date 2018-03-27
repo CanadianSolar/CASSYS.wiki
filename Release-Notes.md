@@ -2,7 +2,7 @@
 ### Version 1.4.0
 #### _Simulation Engine_
 ##### New Additions:
-1. Spectral Effects class added to calculate spectral correction value, which is applied to the effective irradiance reaching the PV cell
+1. Spectral Effects class added to calculate a very crude spectral correction value, which is applied to the effective irradiance reaching the PV cell
 
 #### _Interface_
 ##### New Additions:
