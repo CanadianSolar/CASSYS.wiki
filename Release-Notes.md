@@ -6,7 +6,8 @@ Small changes in the engine and interface and bug fixes as follows:
 1. Removed warning when CellArea is not defined in the *.csyx file – this module parameter is actually not used
 2. Limit module temperature to values above -30 C to prevent unrealistic temperature values from percolating through the rest of the model
 3. Fixed issue with recalculation of array operating point once the voltage is determined; this was causing the mismatch losses to be improperly calculated by the program.
-4. Added calculation of tracker rotation angle for E-W and N-S single axis trackers
+4. Added calculation of tracker rotation angle for E-W and N-S single axis trackers.
+5. Fixed improper calculation of inverter state for bipolar inverters.
 #### _Interface_
 1. Fixed cell colour issues for axis slope and azimuth for E-W and N-S single axis trackers
 2. Improved format of cells in Details tab
