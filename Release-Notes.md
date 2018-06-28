@@ -1,7 +1,7 @@
 <u>Software Release Change Log for CASSYS</u>
 
 ### Version 1.5.1
-Small changes in the and bug fixes as follows:
+Small changes in the engine and interface and bug fixes as follows:
 #### _Simulation Engine_
 1. Removed warning when CellArea is not defined in the *.csyx file – this module parameter is actually not used
 2. Limit module temperature to values above -30 C to prevent unrealistic temperature values from percolating through the rest of the model
