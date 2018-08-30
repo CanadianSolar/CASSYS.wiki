@@ -1,5 +1,24 @@
 <u>Software Release Change Log for CASSYS</u>
 
+### Version 1.5.2
+Changes to support import of multiple PAN and OND files at once, update of the built-in database, and made other more minor improvements to fix bugs and make the program stronger.
+#### _Simulation Engine_
+1. Added LID and Ageing losses.
+2. Improved calculation of gamma by using bisection rather than Newton-Raphson algorithm; this increases the stability of the program with certain types of modules.
+3. Removed reading of mVco from PV module data since that value is actually not used by the program.
+#### _Interface_
+1. Changed subs to functions so that they don’t appear in the list of macros for the workbook.
+2. Allowed import of multiple PAN and OND files at once.
+3. Updated built-in database with all Canadian Solar modules since 2012.
+4. Changed format of csyx file to match how the data is organized in tabs in the interface.
+5. Changed format of PV module database to accommodate new modules and their information (gamma, mugamma, bifaciality factor, IAM).
+6. Changed code to prevent users from saving the workbook. Save or SaveAs now must be run from code in the ToolsModule module.
+7. Allow user to ‘save’ database of modules of inverters (actually saves the entire workbook).
+8. Changed default values of limiting angle for single axis trackers to 60°.
+9. Changed default value of AC losses to 0.7% of nominal AC power.
+10. Added LID and Ageing losses.
+11. Fixed issues caused by the loss diagram when running the program in Radiation or ASTM 2848 mode.
+
 ### Version 1.5.1
 Small changes in the engine and interface and bug fixes as follows:
 #### _Simulation Engine_
