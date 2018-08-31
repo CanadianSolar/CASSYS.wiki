@@ -9,7 +9,7 @@ Changes to support import of multiple PAN and OND files at once, update of the b
 #### _Interface_
 1. Changed subs to functions so that they don’t appear in the list of macros for the workbook.
 2. Allowed import of multiple PAN and OND files at once.
-3. Updated built-in database with all Canadian Solar modules since 2012.
+3. Updated built-in database with the most recent Canadian Solar modules (2018/Q2).
 4. Changed format of csyx file to match how the data is organized in tabs in the interface.
 5. Changed format of PV module database to accommodate new modules and their information (gamma, mugamma, bifaciality factor, IAM).
 6. Changed code to prevent users from saving the workbook. Save or SaveAs now must be run from code in the ToolsModule module.
