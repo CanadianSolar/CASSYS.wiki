@@ -2,7 +2,7 @@
 
 ### Version 1.5.3
 Added capability to read albedo from climate file, fixed bugs, and updated the interface.
-#### _New features
+#### _New features_
 1. Albedo can be read from climate file (can apply to either the site albedo or the bifacial model albedo).
 2. Paths to climate and output files are now stored relative to workbook. This makes the exchange of models between users easier.
 #### _Simulation Engine_
