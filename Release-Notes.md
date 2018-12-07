@@ -1,5 +1,25 @@
 <u>Software Release Change Log for CASSYS</u>
 
+### Version 1.5.3
+Added capability to read albedo from climate file, fixed bugs, and updated the interface.
+#### _New features
+1. Albedo can be read from climate file (can apply to either the site albedo or the bifacial model albedo).
+2. Paths to climate and output files are now stored relative to workbook. This makes the exchange of models between users easier.
+#### _Simulation Engine_
+1. Fixed the calculation of the row blocking factor for beam and ground-reflected irradiance for systems with unlimited rows case and cell-based shading, and for diffuse irradiance for all systems with unlimited rows. 
+2. Fixed issue with climate files wrapping around the end of the year, for example in the case of a simulation that runs from July 1 to June 30.
+#### _Interface_
+1. In Details sheet, force format of all cells (except the timestamps) to 'General'.
+2. Bifacial option set to No by default for new systems; when option is selected, default values are provided for the model.
+3. Horizon profile set to No by default for new systems.
+4. Bifacial entry added to the left-side menu of the Intro sheet.
+5. ASTM 2848 regression does not make program crash after the simulation is run (it was crashing because of the absence of loss diagram XML file).
+6. When ASTM 2848 regression is selected, tracker or collector parameters are not visible in Output sheet.
+7. When loading a csyx file and the weather file cannot be found, fields in the Climate File sheet are not blanked out anymore, they are left to the value specified in the csyx file. This enables the user to locate the file without having to re-define all its fields.
+8. Selections in the Output File sheet are cleared before loading a new csyx file.
+9. Summary sheet was not visible for simulations with N/A values in the Details sheet.
+10. Near shading was not disabled for fixed or seasonal tilt systems, leading to incorrect values of energy produced.
+
 ### Version 1.5.2
 Changes to support import of multiple PAN and OND files at once, update of the built-in database, and made other more minor improvements to fix bugs and make the program stronger.
 #### _Simulation Engine_
